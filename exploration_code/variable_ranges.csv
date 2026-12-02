@@ -1,0 +1,15 @@
+variable,plot_type,train_range,train_missing,train_plot,test_range,test_missing,test_plot
+DateTimeOfAccident,date_density,1988-01-01 to 2005-12-31,0,exploration_code/exploration_visuals/DateTimeOfAccident_train.png,1988-01-01 to 2005-12-29,0,exploration_code/exploration_visuals/DateTimeOfAccident_test.png
+DateReported,date_density,1988-01-08 to 2006-09-23,0,exploration_code/exploration_visuals/DateReported_train.png,1988-01-13 to 2007-01-07,0,exploration_code/exploration_visuals/DateReported_test.png
+Age,density,13 to 81,0,exploration_code/exploration_visuals/Age_train.png,13 to 80,0,exploration_code/exploration_visuals/Age_test.png
+Gender,bar,"{F, M, U}",0,exploration_code/exploration_visuals/Gender_train.png,"{F, M}",0,exploration_code/exploration_visuals/Gender_test.png
+MaritalStatus,bar,"{M, S, U}",29,exploration_code/exploration_visuals/MaritalStatus_train.png,"{M, S, U}",18,exploration_code/exploration_visuals/MaritalStatus_test.png
+DependentChildren,bar,0 to 9,0,exploration_code/exploration_visuals/DependentChildren_train.png,0 to 8,0,exploration_code/exploration_visuals/DependentChildren_test.png
+DependentsOther,bar,0 to 5,0,exploration_code/exploration_visuals/DependentsOther_train.png,0 to 5,0,exploration_code/exploration_visuals/DependentsOther_test.png
+WeeklyWages,log_density,"1 to 7,497",0,exploration_code/exploration_visuals/WeeklyWages_train.png,"1 to 7,400",0,exploration_code/exploration_visuals/WeeklyWages_test.png
+PartTimeFullTime,bar,"{F, P}",0,exploration_code/exploration_visuals/PartTimeFullTime_train.png,"{F, P}",0,exploration_code/exploration_visuals/PartTimeFullTime_test.png
+HoursWorkedPerWeek,density,0 to 640,0,exploration_code/exploration_visuals/HoursWorkedPerWeek_train.png,0 to 700,0,exploration_code/exploration_visuals/HoursWorkedPerWeek_test.png
+DaysWorkedPerWeek,bar,1 to 7,0,exploration_code/exploration_visuals/DaysWorkedPerWeek_train.png,1 to 7,0,exploration_code/exploration_visuals/DaysWorkedPerWeek_test.png
+ClaimDescription,bar,1 to 14,0,exploration_code/exploration_visuals/ClaimDescription_train.png,1 to 14,0,exploration_code/exploration_visuals/ClaimDescription_test.png
+InitialIncurredCalimsCost,log_density,"1 to 2,000,000",0,exploration_code/exploration_visuals/InitialIncurredCalimsCost_train.png,"1 to 725,000",0,exploration_code/exploration_visuals/InitialIncurredCalimsCost_test.png
+UltimateIncurredClaimCost,log_density,"121.89 to 4,027,135.94",0,exploration_code/exploration_visuals/UltimateIncurredClaimCost_train.png,N/A (not in dataset),,

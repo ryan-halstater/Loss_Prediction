@@ -1,11 +1,17 @@
-"""Univariate exploration of the engineered (v1) variables.
+"""Univariate exploration of the engineered variables (v1 or v2).
 
 Same outputs as explore_variables.py, for the columns added by
-engineer_features_v1.py:
+engineer_features_v1.py or engineer_features_v2.py:
   * observed ranges and missing counts for train and test, written to
-    exploration_code/engineered_variable_ranges.csv
+    exploration_code/engineered_variable_ranges.csv (v1) or
+    exploration_code/engineered_variable_ranges_v2.csv (v2)
   * one distribution plot per variable per dataset, saved to
-    exploration_code/exploration_visuals/visuals_adjusted/
+    exploration_code/exploration_visuals/visuals_adjusted/ (v1) or
+    exploration_code/exploration_visuals/visuals_adjusted_v2/ (v2)
+
+Sentinel values (v2: hourly_pay = -1 when hours are 0 or above 168) are
+treated as missing: they are left out of the ranges and plots, and the
+*_missing column counts them.
 
 Plot kinds (shared helpers come from explore_variables.py):
   density / log_density   kernel density, linear or log10 x-axis
@@ -14,10 +20,12 @@ Plot kinds (shared helpers come from explore_variables.py):
                           values that can be negative
   bar                     bar plot of counts (flags, small integers, categories)
 
-Run engineer_features_v1.py first, then:
-    python exploration_code/explore_engineered_variables.py
+Run the matching engineer_features script first, then:
+    python exploration_code/explore_engineered_variables.py            # v1
+    python exploration_code/explore_engineered_variables.py --version v2
 """
 
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -38,11 +46,8 @@ from explore_variables import (
 CODE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = CODE_DIR.parent
 DATA_DIR = PROJECT_DIR / "engineered_data"
-VISUALS_DIR = CODE_DIR / "exploration_visuals" / "visuals_adjusted"
-RANGES_CSV = CODE_DIR / "engineered_variable_ranges.csv"
-VISUALS_REL = "exploration_code/exploration_visuals/visuals_adjusted"
 
-VARIABLES = {
+V1_VARIABLES = {
     "init_cost_adjusted": "log_density",
     "final_cost_adj": "log_density",  # train only
     "net_change_cost": "symlog_density",  # train only
@@ -59,13 +64,36 @@ VARIABLES = {
     "n_injuries": "bar",
 }
 
-X_LABELS = {
+V1_X_LABELS = {
     "init_cost_adjusted": "log10(init_cost_adjusted, 2005 dollars)",
     "final_cost_adj": "log10(final_cost_adj, 2005 dollars)",
     "net_change_cost": "sign(x) * log10(1 + |net_change_cost|)",
     "weekly_wages_adj": "log10(weekly_wages_adj, 2005 dollars)",
     "severity": "log10(severity, weeks of wages)",
     "reporting_delay": "log10(1 + reporting_delay in days)",
+}
+
+# v2: trend-adjusted costs, no adjusted wage, new hourly_pay.
+V2_VARIABLES = {
+    ("hourly_pay" if k == "weekly_wages_adj" else k): v for k, v in V1_VARIABLES.items()
+}
+V2_X_LABELS = {
+    "init_cost_adjusted": "log10(init_cost_adjusted, trend-adjusted 2005 dollars)",
+    "final_cost_adj": "log10(final_cost_adj, trend-adjusted 2005 dollars)",
+    "net_change_cost": "sign(x) * log10(1 + |net_change_cost|)",
+    "hourly_pay": "log10(hourly_pay, unadjusted)",
+    "severity": "log10(severity, weeks of wages)",
+    "reporting_delay": "log10(1 + reporting_delay in days)",
+}
+
+VERSIONS = {
+    "v1": {"variables": V1_VARIABLES, "x_labels": V1_X_LABELS, "sentinels": {},
+           "ranges_csv": "engineered_variable_ranges.csv",
+           "visuals": "visuals_adjusted"},
+    "v2": {"variables": V2_VARIABLES, "x_labels": V2_X_LABELS,
+           "sentinels": {"hourly_pay": -1},
+           "ranges_csv": "engineered_variable_ranges_v2.csv",
+           "visuals": "visuals_adjusted_v2"},
 }
 
 NONE_LABEL = "none"
@@ -75,7 +103,7 @@ MANY_CATEGORIES = 8  # rotate tick labels and drop count labels above this
 def describe(series: pd.Series, kind: str) -> str:
     """describe_range, but small non-zero minimums keep 3 significant figures."""
     s = series.dropna()
-    if pd.api.types.is_float_dtype(s) and 0 < abs(s.min()) < 0.01:
+    if pd.api.types.is_float_dtype(s) and 0 < abs(s.min()) < 0.1:
         return f"{s.min():.3g} to {s.max():,.2f}"
     return describe_range(series, kind)
 
@@ -104,21 +132,32 @@ def ordered_categories(per_set: dict[str, pd.Series]) -> list:
 
 
 def main() -> None:
-    VISUALS_DIR.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--version", choices=sorted(VERSIONS), default="v1")
+    version = parser.parse_args().version
+    config = VERSIONS[version]
+    visuals_dir = CODE_DIR / "exploration_visuals" / config["visuals"]
+    visuals_rel = f"exploration_code/exploration_visuals/{config['visuals']}"
+    ranges_csv = CODE_DIR / config["ranges_csv"]
+
+    visuals_dir.mkdir(parents=True, exist_ok=True)
     frames = {
-        name: pd.read_csv(DATA_DIR / f"{name}_engineered_v1.csv")
+        name: pd.read_csv(DATA_DIR / f"{name}_engineered_{version}.csv")
         for name in ("train", "test")
     }
     rows = []
 
-    for var, kind in VARIABLES.items():
+    for var, kind in config["variables"].items():
         present = {name: df[var] for name, df in frames.items() if var in df.columns}
+        if var in config["sentinels"]:
+            present = {name: s.mask(s == config["sentinels"][var])
+                       for name, s in present.items()}
         row = {"variable": var, "plot_type": kind}
         for name in frames:
             if name in present:
                 row[f"{name}_range"] = describe(present[name], kind)
                 row[f"{name}_missing"] = int(present[name].isna().sum())
-                row[f"{name}_plot"] = f"{VISUALS_REL}/{var}_{name}.png"
+                row[f"{name}_plot"] = f"{visuals_rel}/{var}_{name}.png"
             else:
                 row[f"{name}_range"] = "N/A (not in dataset)"
                 row[f"{name}_missing"] = ""
@@ -143,16 +182,17 @@ def main() -> None:
                              fontsize=7)
             else:
                 draw_density(ax, v, x_min, x_max)
-            ax.set_xlabel(X_LABELS.get(var, var))
-            ax.set_title(f"{var} ({name}, n={len(present[name]):,})", fontsize=10)
+            ax.set_xlabel(config["x_labels"].get(var, var))
+            n_plotted = int(present[name].notna().sum())
+            ax.set_title(f"{var} ({name}, n={n_plotted:,})", fontsize=10)
             ax.spines[["top", "right"]].set_visible(False)
             fig.tight_layout()
-            fig.savefig(VISUALS_DIR / f"{var}_{name}.png")
+            fig.savefig(visuals_dir / f"{var}_{name}.png")
             plt.close(fig)
 
-    pd.DataFrame(rows).to_csv(RANGES_CSV, index=False)
-    print(f"Wrote {RANGES_CSV}")
-    print(f"Wrote {len(list(VISUALS_DIR.glob('*.png')))} plots to {VISUALS_DIR}")
+    pd.DataFrame(rows).to_csv(ranges_csv, index=False)
+    print(f"Wrote {ranges_csv}")
+    print(f"Wrote {len(list(visuals_dir.glob('*.png')))} plots to {visuals_dir}")
 
 
 if __name__ == "__main__":

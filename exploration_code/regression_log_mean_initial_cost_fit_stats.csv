@@ -1,0 +1,12 @@
+statistic,value
+n_years,18
+years_used,1988-2005
+residual_df,16
+r_squared,0.9324495622544173
+adj_r_squared,0.9282276598953184
+residual_std_error,0.16695200895640883
+durbin_watson,0.8812027029947596
+shapiro_wilk_W,0.9352833870233668
+shapiro_wilk_p,0.24025582320520295
+max_cooks_distance,0.8026742747582688
+max_cooks_distance_year,1988

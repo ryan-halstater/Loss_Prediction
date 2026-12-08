@@ -1,0 +1,20 @@
+year,n_claims,n_dropped_low,n_dropped_high,low_reserves,high_reserves,average_initial_cost,ratio_to_1988,plot
+1988,2212,175,383,500,"3,500",3828.5972,1.0000,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1988.png
+1989,2215,312,452,500,"3,500",3395.1314,0.8868,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1989.png
+1990,2212,319,429,500,"3,500",2774.0059,0.7245,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1990.png
+1991,2167,345,499,500,"3,500",3299.4845,0.8618,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1991.png
+1992,2253,260,501,500,"3,500",4039.2716,1.0550,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1992.png
+1993,2248,291,413,500,"7,500",4760.6005,1.2434,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1993.png
+1994,2198,170,552,500,"7,500",5534.3144,1.4455,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1994.png
+1995,2158,295,536,500,"7,500",4309.0329,1.1255,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1995.png
+1996,2332,299,398,500,"7,500",5043.4001,1.3173,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1996.png
+1997,2267,350,404,500,"7,500",5784.2788,1.5108,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1997.png
+1998,1730,609,690,500,"10,000",7879.5335,2.0581,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1998.png
+1999,1345,940,627,500,"10,000",11179.3532,2.9200,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_1999.png
+2000,1520,909,566,500,"10,000",15856.5526,4.1416,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_2000.png
+2001,1800,786,466,500,"9,500, 10,000",18130.7533,4.7356,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_2001.png
+2002,1709,856,513,"1,000, 1,500","9,500, 10,000",19985.5278,5.2201,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_2002.png
+2003,1291,1195,484,"1,000, 1,500","9,500, 10,000",25254.8125,6.5964,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_2003.png
+2004,1492,1155,407,"1,000, 1,500","9,500, 10,000",31799.5429,8.3058,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_2004.png
+2005,1660,1019,344,"1,000, 1,500","9,500, 10,000",30112.8120,7.8652,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_2005.png
+2006,127,97,18,"1,000, 1,500","9,500, 10,000",36128.9685,9.4366,exploration_code/exploration_visuals/initial_cost_by_year_nodr/initial_cost_nodr_2006.png
